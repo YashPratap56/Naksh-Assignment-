@@ -5,6 +5,7 @@ const productsRouter = require('./routes/products');
 const cartRouter = require('./routes/cart');
 const authRouter = require('./routes/auth');
 const adminProductsRouter = require('./routes/adminProducts');
+const couponRouter = require('./routes/coupon');
 const errorHandler = require('./middleware/errorHandler');
 const db = require('./db');
 
@@ -18,6 +19,7 @@ app.use('/products', productsRouter);
 app.use('/cart', cartRouter);
 app.use('/auth', authRouter);
 app.use('/admin/products', adminProductsRouter);
+app.use('/coupon', couponRouter);
 
 app.get('/health', (req, res) => res.json({ status: 'ok' }));
 

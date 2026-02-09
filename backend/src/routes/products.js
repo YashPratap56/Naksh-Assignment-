@@ -1,8 +1,13 @@
 const express = require('express');
 const router = express.Router();
+const mongoose = require('mongoose');
 const inMemory = require('../data/products');
 let Product;
 try { Product = require('../models/Product'); } catch (e) { Product = null; }
+
+function isMongoConnected() {
+  return Product && mongoose.connection.readyState === 1;
+}
 
 function buildFilter(q) {
   const filter = {};
@@ -17,7 +22,7 @@ router.get('/', async (req, res, next) => {
   try {
     const { page = 1, limit = 12, sort } = req.query;
     const skip = (Number(page) - 1) * Number(limit);
-    if (Product && Product.find) {
+    if (isMongoConnected()) {
       const filter = buildFilter(req.query);
       const query = Product.find(filter).skip(skip).limit(Number(limit));
       if (sort) query.sort(sort);
@@ -44,7 +49,7 @@ router.get('/', async (req, res, next) => {
 
 router.get('/:id', async (req, res, next) => {
   try {
-    if (Product && Product.findById) {
+    if (isMongoConnected()) {
       const p = await Product.findById(req.params.id);
       if (!p) return res.status(404).json({ error: 'Product not found' });
       return res.json(p);
@@ -57,7 +62,7 @@ router.get('/:id', async (req, res, next) => {
 
 router.get('/:id/recommendations', async (req, res, next) => {
   try {
-    if (Product && Product.findById) {
+    if (isMongoConnected()) {
       const p = await Product.findById(req.params.id);
       if (!p) return res.status(404).json({ error: 'Product not found' });
       const items = await Product.find({ category: p.category, _id: { $ne: p._id } }).limit(6);

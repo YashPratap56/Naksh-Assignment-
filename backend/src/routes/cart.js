@@ -20,6 +20,7 @@ router.post('/', validateBody(cartSchema), (req, res, next) => {
     const lineItems = items.map((it) => {
       const product = products.find((p) => p.id === it.productId);
       if (!product) throw { status: 400, message: `Product ${it.productId} not found` };
+      if (product.stock < it.quantity) throw { status: 400, message: `Only ${product.stock} units of ${product.name} available` };
       return {
         productId: product.id,
         name: product.name,
