@@ -1,0 +1,71 @@
+:root{
+  --bg:#f8f9fb; --card:#ffffff; --accent:#0b74de; --muted:#666;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,Arial,Helvetica,sans-serif;background:var(--bg);color:#111}
+.header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--card);box-shadow:0 2px 6px rgba(11,116,222,0.06);gap:12px}
+.brand{font-weight:700;font-size:1.15rem;cursor:pointer}
+.nav{display:flex;gap:8px}
+.nav-btn{background:transparent;border:1px solid transparent;padding:6px 10px;border-radius:8px;cursor:pointer}
+.nav-btn:hover{background:rgba(11,116,222,0.06)}
+.cart-badge{background:var(--accent);color:#fff;padding:2px 8px;border-radius:999px;margin-left:8px;font-size:0.85rem}
+.header-sub{display:flex;flex-direction:column;align-items:flex-end;color:var(--muted);font-size:0.9rem}
+.header-search{width:340px;padding:8px 12px;border-radius:8px;border:1px solid #e6eefb}
+.container{padding:20px;max-width:1100px;margin:20px auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(12,24,48,0.06);display:flex;flex-direction:column;transition:transform .22s cubic-bezier(.2,.9,.2,1),box-shadow .22s cubic-bezier(.2,.9,.2,1);will-change:transform,box-shadow}
+.card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 18px 40px rgba(12,24,48,0.12)}
+.card:focus-within{transform:translateY(-4px) scale(1.01);box-shadow:0 12px 32px rgba(12,24,48,0.1)}
+.card:focus{outline:2px solid rgba(11,116,222,0.15);outline-offset:4px}
+.img-wrap{width:100%;overflow:hidden;background:linear-gradient(90deg,var(--bg),#fff);background-size:cover;background-position:center;border-radius:8px}
+.card-image{width:100%;height:220px;object-fit:cover;display:block;border-radius:8px}
+.img-wrap[role="img"]{background-color:#f5f7fb}
+.card-body{padding:14px}
+.card-title{margin:0 0 8px 0;font-size:1.05rem}
+.card-description{color:var(--muted);margin:6px 0 10px 0;line-height:1.3;height:42px;overflow:hidden}
+.price{color:var(--accent);margin:6px 0;font-weight:700}
+.card-row{display:flex;align-items:center;justify-content:space-between}
+.card-actions{display:flex;justify-content:flex-end}
+.btn{background:var(--accent);color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
+.btn.outline{background:transparent;color:var(--accent);border:1px solid rgba(11,116,222,0.12)}
+.btn.small{padding:6px 8px;font-size:0.9rem}
+.cart-item{display:flex;align-items:center;justify-content:space-between;padding:12px;margin-bottom:10px;background:#fff;border-radius:10px}
+.cart-item-info{flex:1}
+.cart-item-actions{display:flex;align-items:center;gap:8px}
+.cart-item-actions input{width:64px;padding:6px;border-radius:6px;border:1px solid #eee}
+.cart-total{margin-top:16px;font-weight:800;font-size:1.05rem;text-align:right}
+.footer{padding:12px;text-align:center;color:var(--muted)}
+.muted{color:var(--muted)}
+
+.controls{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.search{flex:1;padding:8px 12px;border-radius:8px;border:1px solid #e6eefb;background:#fff}
+.controls select{padding:8px;border-radius:8px;border:1px solid #eee;background:#fff}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+.small-brand{color:var(--muted);font-size:0.9rem}
+
+body{background:linear-gradient(180deg,#f6f8fb 0%,var(--bg) 60%)}
+
+.modal-backdrop{position:fixed;inset:0;background:rgba(5,10,20,0.45);display:flex;align-items:center;justify-content:center;z-index:200}
+.modal{background:#fff;border-radius:12px;max-width:900px;width:92%;display:flex;gap:18px;padding:18px;box-shadow:0 10px 40px rgba(2,6,23,0.2)}
+.modal-left{flex:1}
+.modal-right{flex:1;padding:8px}
+.modal-image{width:100%;height:320px;background-size:cover;background-position:center;border-radius:8px}
+.modal-desc{color:var(--muted);line-height:1.45}
+
+@media (max-width:720px){
+  .modal{flex-direction:column}
+  .modal-image{height:220px}
+  .header-search{width:160px}
+}
+
+@media (max-width:600px){
+  .img-wrap{height:140px}
+  .header{flex-direction:column;align-items:flex-start}
+  .header-sub{align-items:flex-start}
+  .cart-item{flex-direction:column;align-items:flex-start;gap:8px}
+}
+
+@media (max-width:600px){
+  .card img{height:140px}
+  .header{flex-direction:column;gap:8px}
+}
