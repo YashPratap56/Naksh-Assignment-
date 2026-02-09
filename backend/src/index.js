@@ -21,7 +21,7 @@ app.use('/auth', authRouter);
 app.use('/admin/products', adminProductsRouter);
 app.use('/coupon', couponRouter);
 
-app.get('/health', (req, res) => res.json({ status: 'ok' }));
+app.get('/health', (req, res) => res.send('ok'));
 
 app.use(errorHandler);
 

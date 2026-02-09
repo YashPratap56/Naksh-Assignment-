@@ -1,31 +1,68 @@
-import React, { useState } from 'react'
+import React, { useState, useCallback } from 'react'
+import { ThemeProvider } from './context/ThemeContext'
 import { CartProvider } from './context/CartContext'
-import { AuthProvider } from './context/AuthContext'
-import Auth from './pages/Auth'
-import AdminDashboard from './pages/AdminDashboard'
+import { WishlistProvider } from './context/WishlistContext'
+import { ToastProvider } from './context/ToastContext'
+import Header from './components/Header'
+import CartDrawer from './components/CartDrawer'
+import ToastContainer from './components/Toast'
+import ScrollToTop from './components/ScrollToTop'
 import ProductList from './pages/ProductList'
 import Cart from './pages/Cart'
-import Header from './components/Header'
+import Wishlist from './pages/Wishlist'
 
 export default function App() {
   const [route, setRoute] = useState('products')
+  const [cartOpen, setCartOpen] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('')
+
+  const navigate = useCallback((r) => {
+    setRoute(r)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [])
 
   return (
-    <AuthProvider>
-      <CartProvider>
-      <div className="app">
-        <Header onNavigate={setRoute} />
+    <ThemeProvider>
+      <ToastProvider>
+        <CartProvider>
+          <WishlistProvider>
+            <div className="app">
+              <Header
+                onNavigate={navigate}
+                onSearch={setSearchQuery}
+                onCartOpen={() => setCartOpen(true)}
+                currentRoute={route}
+              />
 
-        <main className="container">
-          {route === 'products' && <ProductList />}
-          {route === 'cart' && <Cart />}
-          {route === 'auth' && <React.Suspense fallback={<div>Loading...</div>}><Auth mode="login" onLogin={() => setRoute('products')} /></React.Suspense>}
-          {route === 'admin' && <AdminDashboard />}
-        </main>
+              <main className="container">
+                {route === 'products' && <ProductList searchQuery={searchQuery} />}
+                {route === 'cart' && <Cart />}
+                {route === 'wishlist' && <Wishlist />}
+              </main>
 
-        <footer className="footer">&copy; Mini E-commerce</footer>
-      </div>
-      </CartProvider>
-    </AuthProvider>
+              <footer className="footer">
+                <div style={{ maxWidth: 1280, margin: '0 auto', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16 }}>
+                  <div>
+                    <strong>ShopVerse</strong>
+                    <p style={{ margin: '4px 0', fontSize: '0.85rem' }}>Your one-stop shop for everything</p>
+                  </div>
+                  <div style={{ fontSize: '0.85rem' }}>
+                    <div>Try coupons: SAVE10 · FLAT200 · WELCOME50</div>
+                    <div>Free delivery on orders over ₹999</div>
+                  </div>
+                  <div style={{ fontSize: '0.85rem' }}>
+                    © 2026 ShopVerse. Built with React + Express.
+                  </div>
+                </div>
+              </footer>
+
+              <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} onGoToCart={() => navigate('cart')} />
+              <ToastContainer />
+              <ScrollToTop />
+            </div>
+          </WishlistProvider>
+        </CartProvider>
+      </ToastProvider>
+    </ThemeProvider>
   )
 }

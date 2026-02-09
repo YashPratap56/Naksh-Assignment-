@@ -1,0 +1,11 @@
+node_modules
+npm-debug.log
+.env
+.git
+.gitignore
+Dockerfile
+docker-compose.yml
+*.md
+src/scripts/seed.js
+coverage
+.nyc_output
